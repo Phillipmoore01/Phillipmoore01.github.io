@@ -4,6 +4,7 @@ export type FooterProps = {
   email: string
   githubUrl: string
   linkedinUrl: string
+  resumeHref: string
   className?: string
 }
 
@@ -17,7 +18,7 @@ function linkLabel(url: string): string {
   }
 }
 
-export function Footer({ email, githubUrl, linkedinUrl, className }: FooterProps) {
+export function Footer({ email, githubUrl, linkedinUrl, resumeHref, className }: FooterProps) {
   const mailto = `mailto:${email}`
   const cls = ['panel', 'site-footer', className].filter(Boolean).join(' ')
 
@@ -40,6 +41,9 @@ export function Footer({ email, githubUrl, linkedinUrl, className }: FooterProps
         <a href={linkedinUrl} rel="noreferrer">
           {linkLabel(linkedinUrl)}
         </a>
+      </p>
+      <p>
+        Resume: <a href={resumeHref}>PDF</a>
       </p>
     </footer>
   )

@@ -37,6 +37,24 @@ describe('App', () => {
     }
   })
 
+  it('links each project write-up from its card to a rendered section', () => {
+    renderApp()
+    const links = screen.getAllByRole('link', { name: /read the write-up/i })
+    const withWriteups = projects.filter((project) => project.writeup)
+    expect(links).toHaveLength(withWriteups.length)
+    for (const project of withWriteups) {
+      expect(links.some((link) => link.getAttribute('href') === `#${project.slug}`)).toBe(true)
+      expect(screen.getByRole('article', { name: project.title })).toHaveAttribute('id', project.slug)
+    }
+  })
+
+  it('links to the resume PDF', () => {
+    renderApp()
+    for (const link of screen.getAllByRole('link', { name: /resume|^pdf$/i })) {
+      expect(link.getAttribute('href')).toMatch(/Phillip-Moore-Resume\.pdf$/)
+    }
+  })
+
   it('renders the work experience entry', () => {
     renderApp()
     expect(screen.getByRole('heading', { level: 3, name: /reynolds and reynolds/i })).toBeInTheDocument()

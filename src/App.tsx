@@ -3,10 +3,13 @@ import { Footer } from './components/Footer.tsx'
 import { Hero } from './components/Hero.tsx'
 import { Navbar } from './components/Navbar.tsx'
 import { ProjectCard } from './components/ProjectCard.tsx'
+import { ProjectWriteup } from './components/ProjectWriteup.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
 import { jobs } from './data/experience.ts'
 import { projects } from './data/projects.ts'
 import { skillGroups } from './data/skills.ts'
+
+const RESUME_HREF = `${import.meta.env.BASE_URL}Phillip-Moore-Resume.pdf`
 
 function App() {
   return (
@@ -27,7 +30,13 @@ function App() {
           className="motion-fade-in"
           title="Phillip Moore"
           tagline="Software Developer · C#, .NET, SQL Server · Houston, TX"
-        />
+        >
+          <p className="hero-actions">
+            <a className="button-link" href={RESUME_HREF}>
+              Resume (PDF)
+            </a>
+          </p>
+        </Hero>
 
         <section id="about" className="panel motion-fade-in motion-delay-1">
           <h2>About</h2>
@@ -72,10 +81,20 @@ function App() {
                   href={project.href}
                   description={project.description}
                   tech={project.tech}
+                  writeupHref={project.writeup ? `#${project.slug}` : undefined}
                 />
               </div>
             ))}
           </div>
+        </section>
+
+        <section id="writeups" className="panel motion-fade-in motion-delay-2">
+          <h2>Project Write-ups</h2>
+          {projects.map((project) =>
+            project.writeup ? (
+              <ProjectWriteup key={project.slug} project={project} writeup={project.writeup} />
+            ) : null,
+          )}
         </section>
 
         <section id="skills" className="panel motion-fade-in motion-delay-2">
@@ -98,6 +117,7 @@ function App() {
           email="phillipmoore3102@gmail.com"
           githubUrl="https://github.com/Phillipmoore01"
           linkedinUrl="https://www.linkedin.com/in/phillip-moore-aa41402a2/"
+          resumeHref={RESUME_HREF}
         />
       </main>
     </div>
