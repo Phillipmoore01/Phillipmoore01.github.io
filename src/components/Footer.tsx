@@ -3,20 +3,21 @@ import { ContactForm } from './ContactForm.tsx'
 export type FooterProps = {
   email: string
   githubUrl: string
+  linkedinUrl: string
   className?: string
 }
 
-function githubLinkLabel(url: string): string {
+function linkLabel(url: string): string {
   try {
     const u = new URL(url)
     const path = u.pathname.replace(/\/$/, '')
-    return `${u.hostname}${path}`
+    return `${u.hostname.replace(/^www\./, '')}${path}`
   } catch {
     return url
   }
 }
 
-export function Footer({ email, githubUrl, className }: FooterProps) {
+export function Footer({ email, githubUrl, linkedinUrl, className }: FooterProps) {
   const mailto = `mailto:${email}`
   const cls = ['panel', 'site-footer', className].filter(Boolean).join(' ')
 
@@ -31,7 +32,13 @@ export function Footer({ email, githubUrl, className }: FooterProps) {
       <p>
         GitHub:{' '}
         <a href={githubUrl} rel="noreferrer">
-          {githubLinkLabel(githubUrl)}
+          {linkLabel(githubUrl)}
+        </a>
+      </p>
+      <p>
+        LinkedIn:{' '}
+        <a href={linkedinUrl} rel="noreferrer">
+          {linkLabel(linkedinUrl)}
         </a>
       </p>
     </footer>
