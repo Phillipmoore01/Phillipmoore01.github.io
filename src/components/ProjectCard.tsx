@@ -3,9 +3,10 @@ export type ProjectCardProps = {
   href: string
   description?: string
   tech?: readonly string[]
+  writeupHref?: string
 }
 
-export function ProjectCard({ title, href, description, tech }: ProjectCardProps) {
+export function ProjectCard({ title, href, description, tech, writeupHref }: ProjectCardProps) {
   return (
     <article className="project-card">
       <h3 className="project-card-title">
@@ -20,6 +21,11 @@ export function ProjectCard({ title, href, description, tech }: ProjectCardProps
             <li key={item}>{item}</li>
           ))}
         </ul>
+      ) : null}
+      {writeupHref ? (
+        <p className="project-card-more">
+          <a href={writeupHref}>Read the write-up</a>
+        </p>
       ) : null}
     </article>
   )
